@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UI Style Guide — FULL (Tokens & Components)</title>
+  <style>
+    /* ----------------------------------------------
+       BASE VARIABLES (aligned with your export)
+    ---------------------------------------------- */
+    :root {
+      /* Brand */
+      --base-color-brand--red: #f6a000;
+      --base-color-brand--meteor: #da7112;
+      --base-color-brand--black: #000000;
+      --base-color-brand--dark-red: #e30613;
+      --base-color-brand--ceramic: #fefcfa;
+
+      /* Neutral */
+      --base-color-neutral--white: #ffffff;
+      --base-color-neutral--black: #000000;
+      --base-color-neutral--grey-900: #101828;
+      --base-color-neutral--grey-800: #182230;
+      --base-color-neutral--grey-700: #344054;
+      --base-color-neutral--grey-600: #475467;
+      --base-color-neutral--grey-500: #667085;
+      --base-color-neutral--grey-400: #98a2b3;
+      --base-color-neutral--grey-300: #d0d5dd;
+      --base-color-neutral--grey-200: #eaecf0;
+      --base-color-neutral--grey-100: #f2f4f7;
+      --base-color-neutral--grey-50:  #f9fafb;
+
+      /* System */
+      --base-color-system--success-green: #cef5ca;
+      --base-color-system--success-green-dark: #114e0b;
+      --base-color-system--warning-yellow: #fcf8d8;
+      --base-color-system--warning-yellow-dark: #5e5515;
+      --base-color-system--error-red: #f8e4e4;
+      --base-color-system--error-red-dark: #3b0b0b;
+      --base-color-system--focus-state: #2d62ff;
+    }
+
+    /* ----------------------------------------------
+       CLEAN ALIASES (tokens you’ll actually use)
+    ---------------------------------------------- */
+    :root {
+      /* Brand */
+      --brand-red: var(--base-color-brand--red);
+      --brand-meteor: var(--base-color-brand--meteor);
+      --brand-gradient: linear-gradient(90deg, var(--brand-red), var(--brand-meteor));
+
+      /* Neutral */
+      --neutral-900: var(--base-color-neutral--grey-900);
+      --neutral-800: var(--base-color-neutral--grey-800);
+      --neutral-700: var(--base-color-neutral--grey-700);
+      --neutral-600: var(--base-color-neutral--grey-600);
+      --neutral-500: var(--base-color-neutral--grey-500);
+      --neutral-400: var(--base-color-neutral--grey-400);
+      --neutral-300: var(--base-color-neutral--grey-300);
+      --neutral-200: var(--base-color-neutral--grey-200);
+      --neutral-100: var(--base-color-neutral--grey-100);
+      --neutral-50:  var(--base-color-neutral--grey-50);
+      --white:       var(--base-color-neutral--white);
+      --black:       var(--base-color-neutral--black);
+
+      /* System */
+      --success-50:  var(--base-color-system--success-green);
+      --success-900: var(--base-color-system--success-green-dark);
+      --warning-50:  var(--base-color-system--warning-yellow);
+      --warning-900: var(--base-color-system--warning-yellow-dark);
+      --error-50:    var(--base-color-system--error-red);
+      --error-900:   var(--base-color-system--error-red-dark);
+      --focus:       var(--base-color-system--focus-state);
+
+      /* Typography */
+      --font-sans: Fira Sans, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+      /* Type scale */
+      --fs-900: 3.5rem;  /* H1 */
+      --fs-800: 3rem;    /* H2 */
+      --fs-700: 2rem;    /* H3 */
+      --fs-600: 1.5rem;  /* H4 */
+      --fs-500: 1.25rem; /* H5 / lead */
+      --fs-400: 1rem;    /* body */
+      --fs-300: .875rem; /* small */
+
+      /* Spacing */
+      --space-2xs: .25rem;
+      --space-xs:  .5rem;
+      --space-sm:  1rem;
+      --space-md:  1.5rem;
+      --space-lg:  2rem;
+      --space-xl:  3rem;
+      --space-2xl: 4rem;
+
+      /* Radii */
+      --radius-2: .25rem;
+      --radius-4: .5rem;
+      --radius-8: .75rem;
+      --radius-16: 1rem;
+      --radius-pill: 5rem;
+
+      /* Shadows (design tokens) */
+      --shadow-100: 0 1px 2px rgba(16,24,40,.06);
+      --shadow-200: 0 2px 8px rgba(16,24,40,.08);
+      --shadow-300: 0 6px 16px rgba(16,24,40,.12);
+      --shadow-400: 0 12px 32px rgba(16,24,40,.16);
+      --shadow-500: 0 20px 50px rgba(1,1,1,.18); /* close to your export */
+      --shadow-card: var(--shadow-500);
+      --ring-focus: 0 0 0 3px rgba(45, 98, 255, .35);
+    }
+
+    /* ----------------------------------------------
+       GLOBALS
+    ---------------------------------------------- */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--neutral-800);
+      background: var(--neutral-50);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      padding-left: 5%;
+      padding-right: 5%;
+      margin: 0 auto;
+    }
+    .section { padding: var(--space-2xl) 0; }
+    .section--divider { border-top: 1px solid var(--neutral-200); }
+    h1, h2, h3, h4, h5, h6 { margin: 0 0 var(--space-md); font-weight: 700; }
+    h1 { font-size: var(--fs-900); line-height: 1.1; }
+    h2 { font-size: var(--fs-800); line-height: 1.2; }
+    h3 { font-size: var(--fs-700); line-height: 1.2; }
+    h4 { font-size: var(--fs-600); line-height: 1.3; }
+    h5 { font-size: var(--fs-500); }
+    p, ul { margin: 0 0 var(--space-md); }
+
+    .grid { display: grid; gap: var(--space-lg); }
+    .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid--auto { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-16);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-xl);
+    }
+
+    .kbd {
+      font: 600 12px/1 var(--font-sans);
+      background: var(--neutral-100);
+      border: 1px solid var(--neutral-200);
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-md); }
+    .swatch {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-8);
+      overflow: hidden;
+      background: var(--white);
+    }
+    .swatch__color { height: 72px; }
+    .swatch__meta { padding: var(--space-sm); font-size: var(--fs-300); display: grid; gap: 4px; }
+
+    /* Radii samples */
+    .radii-row { display: flex; gap: var(--space-lg); flex-wrap: wrap; }
+    .radius-sample {
+      width: 100px; height: 60px; background: var(--white);
+      border: 1px solid var(--neutral-200);
+      display: grid; place-items: center; font-size: 12px; color: var(--neutral-600);
+    }
+
+    /* Spacing */
+    .space-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); }
+    .space-sample {
+      background: var(--white); border: 1px solid var(--neutral-200); border-radius: var(--radius-8);
+      padding: var(--space-sm);
+    }
+    .space-bar { width: 100%; background: var(--brand-red); border-radius: var(--radius-2); }
+
+    /* Shadow samples */
+    .shadow-samples { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: var(--space-lg); }
+    .shadow-box { background: var(--white); padding: var(--space-lg); border-radius: var(--radius-16); }
+    .shadow-100 { box-shadow: var(--shadow-100); }
+    .shadow-200 { box-shadow: var(--shadow-200); }
+    .shadow-300 { box-shadow: var(--shadow-300); }
+    .shadow-400 { box-shadow: var(--shadow-400); }
+    .shadow-500 { box-shadow: var(--shadow-500); }
+
+    /* Utilities */
+    .stack { display: grid; gap: var(--space-md); }
+    .row { display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: center; }
+    .muted { color: var(--neutral-600); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--neutral-100); border:1px solid var(--neutral-200); border-radius: var(--radius-4); padding: 6px 10px; font-size: 12px; }
+    code { background: var(--neutral-100); border: 1px solid var(--neutral-200); border-radius: 6px; padding: 2px 6px; font-size: 12px; }
+    hr { border: 0; border-top: 1px solid var(--neutral-200); margin: var(--space-2xl) 0; }
+
+    /* ----------------------------------------------
+       COMPONENTS — Starter + Extended
+    ---------------------------------------------- */
+
+    /* Buttons */
+    .c-btn,
+    .c-btn.is-primary {
+      background-image: var(--brand-gradient);
+      color: var(--white);
+      border-radius: .25rem;
+      padding: .75rem 1.5rem;
+      font-weight: 500;
+      font-size: 1rem;
+      border: none;
+      display: inline-block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .c-btn.is-secondary, .c-btn.is-white, .c-btn.is-transparent {
+      border: 1px solid var(--brand-red);
+      background: transparent;
+      color: var(--brand-red);
+      padding: .75rem 1.5rem;
+      border-radius: .25rem;
+    }
+    .c-btn.is-text { background: none; border: none; color: var(--brand-red); padding: .5rem 0; }
+
+    /* Inputs & alerts */
+    .c-input { border: 1px solid var(--neutral-300); background: transparent; padding: .5rem 1rem; border-radius: .5rem; min-height: 3rem; width: 100%; font-size: var(--fs-400); }
+    .c-input:focus { outline: none; box-shadow: var(--ring-focus); border-color: var(--focus); }
+    .c-input.is-textarea { min-height: 8rem; padding-top: .75rem; }
+    .c-field { display:grid; gap:.375rem; }
+    .c-label { font-size: var(--fs-300); color: var(--neutral-700); font-weight:600; }
+    .c-help { font-size: var(--fs-300); color: var(--neutral-600); }
+    .c-alert { border-radius: var(--radius-8); padding: .75rem 1rem; font-size: var(--fs-300); }
+    .c-alert.is-success { background: var(--success-50); color: var(--neutral-800); }
+    .c-alert.is-error { background: var(--error-50); color: var(--error-900); }
+
+    /* Checkbox & Radio */
+    .c-check, .c-radio { display:flex; align-items:center; gap:.5rem; cursor: pointer; }
+    .c-check input, .c-radio input { width: 1rem; height: 1rem; }
+    .c-radio input { border-radius: 50%; }
+
+    /* Badges */
+    .c-badge { display:inline-flex; align-items:center; gap:.375rem; font-weight:600; font-size:.75rem; padding:.25rem .6rem; border-radius: var(--radius-4); }
+    .c-badge.is-brand { color: var(--white); background-image: var(--brand-gradient); }
+    .c-badge.is-neutral { color: var(--neutral-800); background: var(--neutral-100); border:1px solid var(--neutral-200); }
+    .c-badge.is-success { color: var(--success-900); background: var(--success-50); }
+    .c-badge.is-warning { color: var(--warning-900); background: var(--warning-50); }
+    .c-badge.is-error { color: var(--error-900); background: var(--error-50); }
+    .c-badge.is-outline { color: var(--brand-red); background: transparent; border:1px solid var(--brand-red); }
+
+    /* Cards */
+    .c-card { background: var(--white); border-radius: 1.25rem; padding: 0; box-shadow: var(--shadow-card); overflow: hidden; max-width: 640px; }
+    .c-card_img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
+    .c-card_body { padding: var(--space-lg); }
+    .c-card_wrap { position: relative; }
+    .badge-floating { position:absolute; top:12px; left:12px; }
+
+    /* Review card */
+    .review-card { background: rgba(249,249,249,.08); backdrop-filter: blur(5px); border:.5px solid var(--neutral-300); border-radius: 1.5rem; padding: 2rem; box-shadow: var(--shadow-300); }
+
+    /* Navigation sample */
+    .nav_component { background: var(--white); border-radius: 1rem; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--neutral-200); }
+    .nav_menu { display: flex; gap: 1.25rem; align-items: center; }
+    .nav_menu a { color: var(--neutral-800); text-decoration: none; font-weight: 500; }
+
+    /* Footer */
+    .footer_component { background: var(--white); color: var(--neutral-600); border: 1px solid var(--neutral-200); border-radius: 1rem; padding: var(--space-lg); }
+    .footer_grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+    .footer_link { color: var(--neutral-800); text-decoration: none; font-size: 1rem; display: inline-block; margin: 6px 0; }
+    .footer_link:hover { color: var(--brand-red); }
+
+    /* CTA Banner / Hero */
+    .cta-banner { position: relative; min-height: 14rem; color: var(--white); border-radius: 1rem; overflow: hidden; }
+    .cta-banner__img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .cta-banner__overlay { position:absolute; inset:0; background: rgba(0,0,0,.45); }
+    .cta-banner__content { position:relative; padding: var(--space-2xl) var(--space-xl); }
+
+    /* Media masks: Octagon */
+    .octagon { width: 260px; height: 260px; position: relative; }
+    .octagon img { width: 100%; height: 100%; object-fit: cover; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); border: 6px solid var(--white); box-shadow: var(--shadow-300); border-radius: 16px; }
+
+    /* Progress / Stepper */
+    .progress { background: var(--neutral-200); border-radius: 100px; height: .75rem; width: 100%; position: relative; overflow: hidden; }
+    .progress__bar { background-image: var(--brand-gradient); height: 100%; width: 45%; border-radius: 100px; }
+    .progress__dot { position:absolute; top: -.25rem; width: .75rem; height: .75rem; background: var(--white); border: 2px solid var(--brand-red); border-radius: 50%; box-sizing: border-box; transform: translateX(-50%); }
+
+    /* Tabs */
+    .tabs { border:1px solid var(--neutral-200); border-radius: 1rem; background: var(--white); overflow: hidden; }
+    .tabs__nav { display:flex; gap: .5rem; padding: .5rem; background: var(--neutral-100); }
+    .tabs__btn { background: transparent; border:1px solid var(--neutral-200); border-radius: 8px; padding:.5rem 1rem; cursor:pointer; font-weight:600; color:var(--neutral-700); }
+    .tabs__btn[aria-selected="true"] { border-color: transparent; color: var(--white); background-image: var(--brand-gradient); }
+    .tabs__panels { padding: var(--space-lg); }
+    .tabs__panel { display:none; }
+    .tabs__panel.is-active { display:block; }
+
+    /* Table (simple) */
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding:.75rem 1rem; border-bottom:1px solid var(--neutral-200); text-align:left; }
+    th { color: var(--neutral-700); font-weight:700; }
+
+    /* Focus styles */
+    .focusable:focus { outline:none; box-shadow: var(--ring-focus); }
+  </style>
+</head>
+<body>
+  <header class="section" style="background:linear-gradient(180deg, #fff 0%, #fff 60%, #f9fafb 100%);">
+    <div class="container stack">
+      <h1>UI Style Guide (Full)</h1>
+      <div class="row">
+        <span class="chip"><span>Font</span><code>Fira Sans</code></span>
+        <span class="chip"><span>Brand</span><code>#f6a000 → #da7112</code></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOKENS -->
+  <section class="section section--divider">
+    <div class="container stack">
+      <h2>Tokens</h2>
+
+      <!-- Colors -->
+      <div class="card stack">
+        <h3>Colors</h3>
+        <div class="swatches">
+          <!-- Brand -->
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--brand-red)"></div>
+            <div class="swatch__meta"><strong>Brand Red</strong><span>var(--brand-red)</span><span>#f6a000</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--brand-meteor)"></div>
+            <div class="swatch__meta"><strong>Brand Meteor</strong><span>var(--brand-meteor)</span><span>#da7112</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: linear-gradient(90deg, var(--brand-red), var(--brand-meteor))"></div>
+            <div class="swatch__meta"><strong>Brand Gradient</strong><span>var(--brand-gradient)</span></div>
+          </div>
+
+          <!-- Neutral scale -->
+          <div class="swatch"><div class="swatch__color" style="background: var(--neutral-900)"></div><div class="swatch__meta"><strong>Neutral 900</strong><span>#101828</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--neutral-700)"></div><div class="swatch__meta"><strong>Neutral 700</strong><span>#344054</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--neutral-500)"></div><div class="swatch__meta"><strong>Neutral 500</strong><span>#667085</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--neutral-300)"></div><div class="swatch__meta"><strong>Neutral 300</strong><span>#d0d5dd</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--neutral-100)"></div><div class="swatch__meta"><strong>Neutral 100</strong><span>#f2f4f7</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--neutral-50)"></div><div class="swatch__meta"><strong>Neutral 50</strong><span>#f9fafb</span></div></div>
+
+          <!-- System -->
+          <div class="swatch"><div class="swatch__color" style="background: var(--success-50)"></div><div class="swatch__meta"><strong>Success 50</strong><span>#CEF5CA</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--warning-50)"></div><div class="swatch__meta"><strong>Warning 50</strong><span>#FCF8D8</span></div></div>
+          <div class="swatch"><div class="swatch__color" style="background: var(--error-50)"></div><div class="swatch__meta"><strong>Error 50</strong><span>#F8E4E4</span></div></div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="card stack">
+        <h3>Typography</h3>
+        <div class="stack">
+          <div><div class="muted">H1 — var(--fs-900)</div><h1>Heading One / 3.5rem</h1></div>
+          <div><div class="muted">H2 — var(--fs-800)</div><h2>Heading Two / 3rem</h2></div>
+          <div><div class="muted">H3 — var(--fs-700)</div><h3>Heading Three / 2rem</h3></div>
+          <div><div class="muted">H4 — var(--fs-600)</div><h4>Heading Four / 1.5rem</h4></div>
+          <div><div class="muted">Body — var(--fs-400)</div><p>Body text size shows typical paragraph styling with comfortable line-height.</p></div>
+          <div><div class="muted">Small — var(--fs-300)</div><p style="font-size: var(--fs-300);">Small text for captions and meta.</p></div>
+        </div>
+      </div>
+
+      <!-- Spacing -->
+      <div class="card stack">
+        <h3>Spacing</h3>
+        <div class="space-samples">
+          <div class="space-sample"><strong>--space-2xs (.25rem)</strong><div class="space-bar" style="height: var(--space-2xs);"></div></div>
+          <div class="space-sample"><strong>--space-xs (.5rem)</strong><div class="space-bar" style="height: var(--space-xs);"></div></div>
+          <div class="space-sample"><strong>--space-sm (1rem)</strong><div class="space-bar" style="height: var(--space-sm);"></div></div>
+          <div class="space-sample"><strong>--space-md (1.5rem)</strong><div class="space-bar" style="height: var(--space-md);"></div></div>
+          <div class="space-sample"><strong>--space-lg (2rem)</strong><div class="space-bar" style="height: var(--space-lg);"></div></div>
+          <div class="space-sample"><strong>--space-xl (3rem)</strong><div class="space-bar" style="height: var(--space-xl);"></div></div>
+          <div class="space-sample"><strong>--space-2xl (4rem)</strong><div class="space-bar" style="height: var(--space-2xl);"></div></div>
+        </div>
+      </div>
+
+      <!-- Radii -->
+      <div class="card stack">
+        <h3>Radii</h3>
+        <div class="radii-row">
+          <div class="radius-sample" style="border-radius: var(--radius-2);">2</div>
+          <div class="radius-sample" style="border-radius: var(--radius-4);">4</div>
+          <div class="radius-sample" style="border-radius: var(--radius-8);">8</div>
+          <div class="radius-sample" style="border-radius: var(--radius-16);">16</div>
+        </div>
+      </div>
+
+      <!-- Shadows -->
+      <div class="card stack">
+        <h3>Shadows</h3>
+        <div class="shadow-samples">
+          <div class="shadow-box shadow-100">shadow-100</div>
+          <div class="shadow-box shadow-200">shadow-200</div>
+          <div class="shadow-box shadow-300">shadow-300</div>
+          <div class="shadow-box shadow-400">shadow-400</div>
+          <div class="shadow-box shadow-500">shadow-500</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="section section--divider">
+    <div class="container stack">
+      <h2>Components</h2>
+
+      <!-- Badges -->
+      <div class="card stack">
+        <h3>Badges</h3>
+        <div class="row">
+          <span class="c-badge is-brand">Brand</span>
+          <span class="c-badge is-neutral">Neutral</span>
+          <span class="c-badge is-success">Success</span>
+          <span class="c-badge is-warning">Warning</span>
+          <span class="c-badge is-error">Error</span>
+          <span class="c-badge is-outline">Outline</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="card stack">
+        <h3>Buttons</h3>
+        <div class="row">
+          <a class="c-btn is-primary">Primary</a>
+          <a class="c-btn is-secondary">Secondary</a>
+          <button class="c-btn is-text">Text</button>
+        </div>
+      </div>
+
+      <!-- Inputs & Controls -->
+      <div class="card stack">
+        <h3>Inputs & Controls</h3>
+        <div class="grid grid--2">
+          <div class="stack" style="max-width: 520px;">
+            <div class="c-field">
+              <label class="c-label" for="in1">Label</label>
+              <input id="in1" class="c-input" placeholder="Placeholder"/>
+              <div class="c-help">Helper text</div>
+            </div>
+
+            <div class="c-field">
+              <label class="c-label" for="ta1">Textarea</label>
+              <textarea id="ta1" class="c-input is-textarea" placeholder="Textarea"></textarea>
+            </div>
+
+            <div class="row">
+              <label class="c-check"><input type="checkbox"/>Checkbox</label>
+              <label class="c-radio"><input type="radio" name="demo"/>Radio</label>
+            </div>
+
+            <div class="c-alert is-success">This is a success message.</div>
+            <div class="c-alert is-error">This is an error message.</div>
+          </div>
+
+          <!-- Table sample -->
+          <div class="stack">
+            <table>
+  <thead><tr><th>Label</th><th>Value</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Item A</td><td>1,234</td><td><span class="c-badge is-success">OK</span></td></tr>
+    <tr><td>Item B</td><td>567</td><td><span class="c-badge is-warning">Hold</span></td></tr>
+    <tr><td>Item C</td><td>890</td><td><span class="c-badge is-neutral">Info</span></td></tr>
+  </tbody>
+</table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card variants -->
+      <div class="card stack">
+        <h3>Cards</h3>
+        <div class="grid grid--2">
+          <div class="c-card_wrap">
+            <div class="c-card">
+              <div class="badge-floating c-badge is-brand">Badge</div>
+              <img class="c-card_img" src="https://picsum.photos/800/400" alt="Placeholder image"/>
+              <div class="c-card_body">
+                <h4>Card Title</h4>
+                <p>Placeholder text.</p>
+                <a class="c-btn is-primary">Button</a>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <h4>Quote</h4>
+            </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="card stack">
+        <h3>Tabs</h3>
+        <div class="tabs" id="demoTabs">
+          <div role="tablist" class="tabs__nav">
+            <button class="tabs__btn" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Tab 1</button>
+            <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Tab 2</button>
+            <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Tab 3</button>
+          </div>
+          <div class="tabs__panels">
+            <div role="tabpanel" class="tabs__panel is-active" id="panel-1" aria-labelledby="tab-1">
+  <p>Panel content placeholder.</p>
+</div>
+            <div role="tabpanel" class="tabs__panel" id="panel-2" aria-labelledby="tab-2">
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul>
+</div>
+            <div role="tabpanel" class="tabs__panel" id="panel-3" aria-labelledby="tab-3">
+  <p>Panel content placeholder.</p>
+</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner / Hero -->
+      <div class="card stack">
+        <h3>CTA Banner / Hero</h3>
+        <div class="cta-banner">
+          <img class="cta-banner__img" src="https://picsum.photos/1200/400?blur=1" alt="Hero"/>
+          <div class="cta-banner__overlay"></div>
+          <div class="cta-banner__content">
+            <h3>Heading</h3>
+            <a class="c-btn is-primary">Button</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Navigation & Footer samples -->
+      <div class="card stack">
+        <h3>Navigation & Footer</h3>
+        <nav class="nav_component">
+          <strong>Logo</strong>
+          <div class="nav_menu">
+            <a href="#">Link 1</a><a href="#">Link 2</a><a href="#">Tab 3</a>
+          </div>
+          <a class="c-btn is-primary">CTA</a>
+        </nav>
+        <footer class="footer_component">
+          <div class="footer_grid">
+            <div>
+              <strong>Section 1</strong><br/>
+              <a class="footer_link" href="#">Link</a><br/>
+              <a class="footer_link" href="#">Link</a><br/>
+              <a class="footer_link" href="#">Link</a>
+            </div>
+            <div>
+              <strong>Section 2</strong><br/>
+              <a class="footer_link" href="#">Link</a><br/>
+              <a class="footer_link" href="#">Link</a><br/>
+              <a class="footer_link" href="#">Link</a>
+            </div>
+            <div>
+              <strong>Section 3</strong><br/>
+              <a class="footer_link" href="#">Link</a><br/>
+              <a class="footer_link" href="#">Link</a>
+            </div>
+            <div>
+              <strong>Section 4</strong><br/>
+              <a class="footer_link" href="#">Link</a><br/>
+              <a class="footer_link" href="#">Link</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <hr/>
+      </div>
+  </section>
+
+  <script>
+    // Minimal tabs behavior
+    (function(){
+      const root = document.getElementById('demoTabs');
+      if(!root) return;
+      const tabs = root.querySelectorAll('[role="tab"]');
+      const panels = root.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.setAttribute('aria-selected','false'));
+          tab.setAttribute('aria-selected','true');
+          panels.forEach(p => p.classList.remove('is-active'));
+          const panel = root.querySelector('#' + tab.getAttribute('aria-controls'));
+          if(panel) panel.classList.add('is-active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
